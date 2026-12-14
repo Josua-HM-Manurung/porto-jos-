@@ -69,6 +69,12 @@ a{color:inherit}::selection{background:#fff;color:#000}
 #clk{color:var(--neon)!important;text-shadow:0 0 8px var(--neonA)}
 .rb:hover,.rb:focus-visible,.ctl button:hover{box-shadow:0 0 22px -4px var(--neon)}
 .hero{background:radial-gradient(ellipse 55% 35% at 50% 100%,rgba(77,243,255,.08),transparent 70%),radial-gradient(ellipse at 50% 62%,#191919,#050505 62%)!important}
+.cov.ss{position:relative}
+.cov.ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transform:scale(1);transition:opacity 1.2s ease;filter:none}
+.cov.ss img.on{opacity:1;animation:kb 7s ease-out both}
+.cov.ss img.out{transform:scale(1.05)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.dl .cov.ss{height:auto;aspect-ratio:16/9}
 </style>
 </head>
 <body>
@@ -439,67 +445,67 @@ const projects=[
   tg:['Prometheus','Grafana','Ansible','Node exporter','Blackbox exporter','Nginx','PostgreSQL','Ubuntu Server'],
   dg:[['Node','Nginx','PostgreSQL','Blackbox'],['Prometheus'],['Grafana'],['Nginx + HTTPS']],
   f:['One Ansible playbook (site.yml) with roles for the exporters, Prometheus, Grafana and the Nginx site, installed from official packages without Docker to fit in 2 GB of RAM','Node, Nginx and PostgreSQL exporters report CPU, memory, swap, disk, network, requests, connections and database size','Blackbox exporter checks every site each minute, on the VPS and on Vercel: up or down, response time and days until the TLS certificate expires','Grafana data source and a 21-panel dashboard provisioned as code, so a rebuild needs no clicking','Only Grafana is public, behind Nginx with Let\'s Encrypt HTTPS; Prometheus and all exporters listen on localhost only','PostgreSQL is read through a pg_monitor role over the local socket, with no password stored','Load-tested with ApacheBench to confirm the Nginx panels follow live traffic'],
-  links:[['Live dashboard','https://grafana.31-56-195-181.sslip.io/d/vps-overview','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/vps-monitoring','fa-brands fa-github']]},
+  img:[['img/posters/monitoring-1.webp','Ten targets, all up'],['img/posters/monitoring-2.webp','Exporters in, dashboard out'],['img/posters/monitoring-3.webp','One playbook, whole stack'],['img/posters/monitoring-4.webp','Know before users notice'],['img/posters/monitoring-5.webp','Two on the VPS, two on Vercel, all watched.']],links:[['Live dashboard','https://grafana.31-56-195-181.sslip.io/d/vps-overview','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/vps-monitoring','fa-brands fa-github']]},
  {t:'Apache Kafka & Raft in a Distributed Ticket Booking System',s:'Kafka · Raft · Distributed',type:'Distributed system',d:'CineVerse, a cinema ticket booking system that stays consistent under traffic spikes by queueing orders in a replicated Kafka cluster and letting a Raft-elected leader write to a MongoDB replica set.',
   tg:['Apache Kafka','etcd (Raft)','MongoDB','Flask','Ubuntu Server','Locust'],
   dg:[['Web App'],['Flask API'],['Kafka 1','Kafka 2','Kafka 3'],['Raft 1','Raft 2','Raft 3'],['Primary','Secondary','Secondary']],
   f:['3-broker Apache Kafka cluster in KRaft mode; topic with 3 partitions and replication factor 3','3-node etcd cluster runs Raft consensus: every node consumes orders, only the elected leader writes','When the leader dies, etcd elects a new one and processing continues without restarting scripts','MongoDB replica set (1 primary, 2 secondaries) with automatic failover','Asynchronous ordering: Flask publishes to Kafka and replies to the user immediately','Infrastructure of 7 Ubuntu Server VMs on 2 physical laptops with static IPs','Tested consensus, election and failover timing, bandwidth per machine, and max request load with Locust and JMeter'],
-  img:[['img/kafka.png','Ticket orders consumed from Kafka and written by the Raft leader']],links:[['GitHub repository',GH+'/Kafka-Raft-Distributed-System-Apps','fa-brands fa-github']]},
+  img:[['img/posters/kafka-1.webp','Orders that never get lost'],['img/posters/kafka-2.webp','Kafka in front, Raft in charge'],['img/posters/kafka-3.webp','Built for traffic spikes and failures'],['img/posters/kafka-4.webp','Queue first, write once.']],links:[['GitHub repository',GH+'/Kafka-Raft-Distributed-System-Apps','fa-brands fa-github']]},
  {t:'OpenStack Deployment & VM Management with Kolla-Ansible on AWS',s:'OpenStack · Cloud',type:'Cloud infrastructure',d:'A private OpenStack cloud deployed on AWS with Kolla-Ansible, which runs every OpenStack service in containers, then used to manage instances, images, networks and security groups through the Horizon dashboard.',
   tg:['OpenStack','Kolla-Ansible','AWS EC2','Docker','Linux'],
   dg:[['AWS EC2'],['Kolla-Ansible'],['Nova','Neutron','Glance','Cinder'],['VM','VM','VM']],
   f:['OpenStack services deployed as containers with Kolla-Ansible playbooks','Hosted on an AWS EC2 instance reachable through a public IP','Horizon dashboard for compute, image, key pair and server group management','Networking with routers, ports, floating IPs and security group rules','Quota overview for instances, vCPUs, RAM and network resources'],
-  img:[['img/openstack.png','Horizon dashboard running on AWS: compute and network quota overview']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/openstack-1.webp','OpenStack, deployed with Kolla-Ansible'],['img/posters/openstack-2.webp','From EC2 to cloud in four commands'],['img/posters/openstack-3.webp','A cloud inside a cloud'],['img/posters/openstack-4.webp','Instances, networks and quotas'],['img/posters/openstack-5.webp','Private cloud, public EC2.']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'XGBoost Forecasting for Proactive Autoscaling of Containerized Microservices',s:'Machine learning · Autoscaling',type:'Research',d:'Research on scaling microservices before demand arrives: an XGBoost model forecasts workload from historical metrics, and the forecast drives the autoscaler instead of reacting after resources are already exhausted.',
   tg:['XGBoost','Python','Docker','Microservices','Monitoring'],
   dg:[['Metrics'],['XGBoost model'],['Forecast'],['Autoscaler'],['Pod','Pod','Pod','Pod']],
   f:['Collects historical workload metrics from containerized microservices','Trains an XGBoost model to forecast upcoming demand','Scales replicas proactively, ahead of predicted load','Compared against reactive, threshold-based autoscaling'],
-  img:[['img/xgboost.webp','Research title']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/xgboost-1.webp','Forecast the load, then scale for it.'],['img/posters/xgboost-2.webp','Forecast first, scale second'],['img/posters/xgboost-3.webp','Replicas from a forecast'],['img/posters/xgboost-4.webp','Scaling before demand arrives']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'Distributed System with High Availability & Fault Tolerance',s:'Microservices · HA',type:'Distributed system',d:'CineVerse built as microservices that keep running when a component fails: HAProxy balances two Kong API gateways in front of four Node.js services backed by a three-node MongoDB replica set.',
   tg:['HAProxy','Kong','Node.js','React.js','MongoDB','Docker','PM2'],
   dg:[['React','React'],['HAProxy'],['Kong','Kong'],['User','Ticket','Booking','Payment'],['Primary','Secondary','Secondary']],
   f:['HAProxy distributes traffic evenly across two Kong API gateways','Four Node.js + Express services (user, ticket, booking, payment) kept alive by PM2','MongoDB 7.0 replica set elects a new primary within seconds after failure','Seats are locked for 5 minutes during checkout and freed automatically by a cron job','Locking prevents double booking across both front-end apps','Failover tested by stopping the primary node; load tested with a Python script'],
-  links:[['GitHub repository',GH+'/Distributed-System-Project','fa-brands fa-github']]},
+  img:[['img/posters/ha-1.webp','No single point of failure'],['img/posters/ha-2.webp','Stop the primary. Keep selling.'],['img/posters/ha-3.webp','Built to keep running'],['img/posters/ha-4.webp','Two gateways, three database nodes.']],links:[['GitHub repository',GH+'/Distributed-System-Project','fa-brands fa-github']]},
  {t:'End-to-End CI/CD Pipeline DevOps',s:'DevOps · CI/CD',type:'DevOps',d:'A pipeline that takes code from a git push all the way to a running deployment: automatically building, testing and containerizing the application, then shipping it with no manual steps.',
   tg:['Git','CI/CD','Docker','Linux','Automation'],
   dg:[['git push'],['Build'],['Test'],['Docker image'],['Deploy']],
   f:['Triggered automatically on every push to the repository','Automated build and test stages','Application packaged as a Docker image','Automatic deployment to the target server'],
-  links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/cicd-1.webp','From git push to production'],['img/posters/cicd-2.webp','One push, four stages'],['img/posters/cicd-3.webp','No more manual deploys'],['img/posters/cicd-4.webp','Code goes in, a release comes out.']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'Server Infrastructure Automation with Ansible',s:'Ansible · IaC',type:'DevOps',d:'Ansible playbooks that turn fresh virtual machines into working DNS, web and mail servers with a single command, so every server is configured the same way and can be rebuilt in minutes.',
   tg:['Ansible','Infrastructure as Code','Linux','DNS','Web server','Postfix','firewalld'],
   dg:[['Control node'],['site.yml'],['DNS role','Web role','Mail role'],['VM 1','VM 2','VM 3']],
   f:['One playbook (site.yml) provisions DNS, web and mail servers across multiple virtual machines','Reusable roles with an organized inventory, variables and configuration templates','Mail role installs the mail packages and deploys Postfix main.cf, virtual domains and virtual mailboxes','Opens SMTP 25, IMAP 143 and POP3 110 in firewalld automatically','Idempotent runs: executing the playbook again only changes what has drifted','Replaces manual, error-prone server setup with Infrastructure as Code'],
-  img:[['img/ansible.webp','Running site.yml: the mailserver role configuring Postfix and firewalld on vm2']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/ansible-1.webp','Servers configured by one playbook'],['img/posters/ansible-2.webp','Roles you can reuse'],['img/posters/ansible-3.webp','Rebuild a server in minutes'],['img/posters/ansible-4.webp','One command, three servers.']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'PT Kantor Virtual AI — Multi-Agent Virtual Office',s:'Multi-agent AI · 3D',type:'AI system',d:'A 3D virtual office staffed by twelve AI agents who work as a software team: they run sprints, write frontend and backend code, talk to each other and report progress while you watch them live.',
   tg:['Multi-agent AI','LLM','3D web','Real-time'],
   dg:[['You'],['Director agent'],['Frontend','Backend','QA','Ops'],['Sprint board']],
   f:['Twelve AI employees, each with a live status (coding, reviewing, on a break)','Sprint pipeline: foundation, visitor interaction, blog & admin panel, security, director review','Agents write real code, for example a consultation form wired to an API with email notifications','Live office activity feed and a chat box to message the whole team','Camera modes for free roam, guided tour, auto view and labels','Counter of AI calls made by the team'],
-  img:[['img/multiagent.webp','The 3D office with the agent roster, activity feed and sprint progress']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/agents-1.webp','A software team of twelve AI agents'],['img/posters/agents-2.webp','A director, a team, a sprint board'],['img/posters/agents-3.webp','Watch them build'],['img/posters/agents-4.webp','Twelve agents, one sprint board.']],links:[['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'Onan — North Sumatra Marketplace',s:'E-commerce · Web',type:'Web application',d:'An online market for products from around Lake Toba: hand-woven ulos, Lintong coffee, andaliman and Samosir carvings, bought directly from local weavers, farmers and craftspeople.',
   tg:['Next.js','E-commerce','Midtrans','Full stack'],
   dg:[['Buyers','Local sellers'],['Onan'],['Catalog','Cart','Orders'],['Midtrans','Database']],
   f:['Categories for ulos & weaving, coffee, spices, local food, crafts and fashion','Product search with a shopping cart and user accounts','Seller onboarding so local shops can sell on Onan','Secure payments through Midtrans','Visual identity inspired by Batak patterns'],
-  img:[['img/onan.webp','Home page: from the shores of Toba, straight to your home']],links:[['Live demo','https://onan.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/Onan---Marketplace-NorthSumatera-Website','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/onan-1.webp','From the shores of Toba to your door.'],['img/posters/onan-2.webp','Browse, compare, check out'],['img/posters/onan-3.webp','Every product has a home village'],['img/posters/onan-4.webp','Onan means market in Batak. Local makers, one shop.'],['img/posters/onan-5.webp','A full marketplace, front to back']],links:[['Live demo','https://onan.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/Onan---Marketplace-NorthSumatera-Website','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'Pahami — AI Study Companion',s:'AI · EdTech',type:'Web application',d:'Upload a PDF, Word file or slides and Pahami turns it into a summary, a full quiz with explanations, flashcards and a tutor that answers questions straight from the material.',
   tg:['AI','LLM','Web app','EdTech'],
   dg:[['PDF','Word','Slides'],['Pahami AI'],['Summary','Quiz','Flashcards','Q&A']],
   f:['Accepts PDF, Word documents and slide decks','Automatic summaries that highlight the key points','Quizzes with explanations and XP rewards','Flashcards generated from the material','Answers questions using only the uploaded content','Built for junior high, high school and university students, and teachers sharing material'],
-  img:[['img/pahami.webp','Landing page with a live summary and quiz preview']],links:[['Live demo','https://pahami.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/pahami.ai','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/pahami-1.webp','Any material, made easy to understand.'],['img/posters/pahami-2.webp','Summary, quiz, flashcards'],['img/posters/pahami-3.webp','Answers that point to the source'],['img/posters/pahami-4.webp','Progress you can see. Level, XP and streak.'],['img/posters/pahami-5.webp','From file to understanding']],links:[['Live demo','https://pahami.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/pahami.ai','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'KerjaHub',s:'Job board · Web',type:'Web application',d:'One board for every job opening: search by position, city or salary, apply directly to companies and track each application until you are hired.',
   tg:['Next.js','Full stack','Job board'],
   dg:[['Job seekers','Companies'],['KerjaHub'],['Listings','Applications','Status'],['Database']],
   f:['Search jobs by position, skill, city or salary','Quick filters for remote, fresh graduate, internship and salary above 15 million','Apply directly to the company and follow the application status','Company pages and a dedicated side for employers','Live count of active openings and companies'],
-  img:[['img/kerjahub.webp','Home page with search and featured openings']],links:[['Live demo','https://kerjahub.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/KerjaHub-Job-and-Requirements','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/kerjahub-1.webp','One board for every job opening.'],['img/posters/kerjahub-2.webp','Find, read, apply'],['img/posters/kerjahub-3.webp','Filters that match how people job hunt'],['img/posters/kerjahub-4.webp','Two sides, one board. Seekers and companies.'],['img/posters/kerjahub-5.webp','One Next.js app, end to end']],links:[['Live demo','https://kerjahub.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/KerjaHub-Job-and-Requirements','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'Atlas Sumut — North Sumatra Information Map',s:'Map · Open data',type:'Web application',d:'North Sumatra from Lake Toba to Nias in one map: 33 regencies and cities explored through photos, maps and data, from tourist spots and local food to staple prices and citizen reports.',
   tg:['Next.js','Interactive map','Open data'],
   dg:[['Map UI'],['Regencies','Places','Food prices','Reports'],['Atlas data'],['Database']],
   f:['Interactive map covering all 33 regencies and cities','Tourist spots and signature local food (102 places)','Staple food price tracker','Citizen reports with a "report a problem" form','Population and regional statistics at a glance'],
-  img:[['img/sumut.webp','Home page: Sumatera Utara, from Lake Toba to Nias']],links:[['Live demo','https://atlas.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/Sumut-InformationWebsite','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
+  img:[['img/posters/atlas-1.webp','From Lake Toba to Nias.'],['img/posters/atlas-2.webp','Staple prices, mapped by region'],['img/posters/atlas-3.webp','Every region has a story'],['img/posters/atlas-4.webp','Report a problem, pin it on the map'],['img/posters/atlas-5.webp','Open data, one map']],links:[['Live demo','https://atlas.31-56-195-181.sslip.io','fa-solid fa-arrow-up-right-from-square'],['GitHub repository',GH+'/Sumut-InformationWebsite','fa-brands fa-github'],['View on LinkedIn',LI,'fa-brands fa-linkedin-in']]},
  {t:'BEM IT Del — Official Student Executive Board Website',s:'Organization · Web',type:'Web application',d:'The official website of the IT Del Student Executive Board, built with the Digital Development Division: one place for students to meet the organization, follow its news and announcements, join campus competitions and request services.',
   tg:['Web app','Team project','Content management','Live in production'],
   dg:[['Students','BEM admins'],['bem.del.ac.id'],['News','Competitions','Announcements','Services'],['Database']],
   f:['Profile of BEM IT Del with its vision and organizational structure','Organization pages for each department and its logo','News and announcements published by the BEM team','Competition hub: campus competition info and a place to submit competition works','Student services and an admin login to manage content','Live at bem.del.ac.id and used by the IT Del student body'],
-  img:[['img/bem.webp','Home page of the BEM IT Del 2026 website']],links:[['Visit website','https://bem.del.ac.id','fa-solid fa-arrow-up-right-from-square']]}
+  img:[['img/posters/bem-1.webp','BEM IT Del, online.'],['img/posters/bem-2.webp','Vision, competitions, organizations'],['img/posters/bem-3.webp','Show your best talent'],['img/posters/bem-4.webp','One portal, many services'],['img/posters/bem-5.webp','Built with the Digital Development Division.']],links:[['Visit website','https://bem.del.ac.id','fa-solid fa-arrow-up-right-from-square']]}
 ];
 const CATS=['All','Cloud','Network','Security','DevOps & Linux','AI','Awards','Other'];
 const certs=[
@@ -546,9 +552,10 @@ const diagram=(rows,W=400,H=220,fs=9)=>{const id='g'+(gid++),px=16,py=14,rh=(H-2
 $('#mq').innerHTML=(()=>{const w=['Cloud','Network','DevOps','Security','Distributed','Software'];const one=`<span>${w.map((x,i)=>`<span class="${i%2?'o':''}">${x}</span><i class="fa-solid fa-asterisk"></i>`).join('')}</span>`;return one+one})();
 $('#tools').innerHTML=tools.map((t,i)=>`<div class="tool reveal" style="transition-delay:${(i%8)*40}ms"><i class="${t[0]}"></i><span>${t[1]}</span></div>`).join('');
 $('#do').innerHTML=dos.map((d,i)=>`<li class="reveal" style="transition-delay:${i*80}ms"><div class="no">0${i+1}<i class="${d[0]}"></i></div><h3>${d[1]}</h3><p>${d[2]}</p></li>`).join('');
+const cover=(p,alt)=>p.img?`<div class="cov ss">${p.img.map((m,k)=>`<img ${k?'data-src':'src'}="${m[0]}" alt="${k?'':esc(alt)}"${k?'':' class="on"'} draggable="false">`).join('')}</div>`:`<div class="cov">${diagram(p.dg)}</div>`;
 const ring=$('#ring'),N=projects.length;
 $('#ptot').textContent=String(N).padStart(2,'0');
-ring.innerHTML=projects.map((p,i)=>`<article class="pc" data-i="${i}"><div class="cov">${p.img?`<img src="${p.img[0][0]}" alt="${esc(p.t)}" draggable="false">`:diagram(p.dg)}</div><div class="n"><span>${pad2(i+1)} / ${pad2(N)}</span><span>${esc(p.type)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.tg.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="more" type="button" data-open="${i}">View details <i class="fa-solid fa-arrow-right"></i></button></article>`).join('');
+ring.innerHTML=projects.map((p,i)=>`<article class="pc" data-i="${i}">${cover(p,p.t)}<div class="n"><span>${pad2(i+1)} / ${pad2(N)}</span><span>${esc(p.type)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.tg.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="more" type="button" data-open="${i}">View details <i class="fa-solid fa-arrow-right"></i></button></article>`).join('');
 $('#tl').insertAdjacentHTML('beforeend',journey.map(j=>`<div class="ti reveal"><time>${j[0]}</time><div><h3>${esc(j[1])}</h3><div class="at">${esc(j[2])}</div><p>${esc(j[3])}</p></div></div>`).join(''));
 let ci=0;$('#hname').innerHTML=NAME.map(l=>`<span class="ln2">${[...l].map(c=>c===' '?' ':`<span class="ch" style="transition-delay:${.04*(ci++)}s">${c}</span>`).join('')}</span>`).join('');
 const big=$('#big');big.innerHTML=big.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');
@@ -612,10 +619,21 @@ addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=nu
 cards.forEach((c,i)=>c.addEventListener('click',e=>{if(moved){moved=false;return}if(pinned&&Math.round(posS)!==i){goP(i);return}openP(i)}));
 addEventListener('resize',()=>{pinned=innerWidth>760;if(!pinned)cards.forEach(c=>{c.style.transform='';c.style.opacity=''})});
 
+/* ================= POSTER SLIDESHOW ================= */
+const SS_MS=4200,ssVis=new Set();
+const ssLoad=im=>{if(im&&im.dataset.src&&!im.getAttribute('src'))im.src=im.dataset.src};
+const ssStep=el=>{const ims=[...el.children];if(ims.length<2)return;const i=Math.max(0,ims.findIndex(x=>x.classList.contains('on'))),n=(i+1)%ims.length,nx=ims[n];
+ const go=()=>{const cu=ims[i];cu.classList.remove('on');cu.classList.add('out');setTimeout(()=>cu.classList.remove('out'),1300);nx.classList.add('on');ssLoad(ims[(n+1)%ims.length])};
+ if(!nx.getAttribute('src')){ssLoad(nx);(nx.decode?nx.decode():Promise.resolve()).then(go,go)}else go()};
+const ssIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?ssVis.add(e.target):ssVis.delete(e.target)),{threshold:.25});
+const ssWatch=root=>root.querySelectorAll('.cov.ss').forEach((el,k)=>{el.dataset.k=k%2;ssIO.observe(el);if(!reduce)ssLoad(el.children[1])});
+if(!reduce){let tk=0;setInterval(()=>{if(document.hidden)return;tk++;ssVis.forEach(el=>{if(el.isConnected&&(tk+ +el.dataset.k)%2===0)ssStep(el)})},SS_MS/2)}
+ssWatch(ring);
+
 /* ================= PROJECT DETAIL ================= */
 const dt=$('#dt'),dl=$('#dl'),dr=$('#dr');let cur=-1;
 const fillP=i=>{const p=projects[i];cur=i;
- dl.innerHTML=`<div class="cov">${p.img?`<img src="${p.img[0][0]}" alt="">`:diagram(p.dg)}</div><div class="n">${pad2(i+1)} / ${pad2(N)} · ${esc(p.type)}</div><h3>${esc(p.t)}</h3><div class="chips">${p.tg.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+ dl.innerHTML=`${cover(p,p.t)}<div class="n">${pad2(i+1)} / ${pad2(N)} · ${esc(p.type)}</div><h3>${esc(p.t)}</h3><div class="chips">${p.tg.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
  const pv=projects[(i-1+N)%N],nx=projects[(i+1)%N];
  dr.innerHTML=`<div class="dtop"><span class="cnt"><b style="color:#fff;font-weight:400">${pad2(i+1)}</b> / ${pad2(N)} — ${esc(p.s)}</span><div class="bt"><button class="rb" data-nv="-1" aria-label="Previous project"><i class="fa-solid fa-arrow-left"></i></button><button class="rb" data-nv="1" aria-label="Next project"><i class="fa-solid fa-arrow-right"></i></button><button class="rb" id="dx" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button></div></div>
  <h2 id="dtitle">${esc(p.t)}</h2><p class="lede">${esc(p.d)}</p>
@@ -623,10 +641,10 @@ const fillP=i=>{const p=projects[i];cur=i;
  <h4>architecture</h4><div class="arch">${diagram(p.dg,640,360,12)}</div>
  <h4>key features</h4><ul class="feat">${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <h4>tech stack</h4><div class="chips">${p.tg.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
- ${p.img?`<h4>screenshots</h4><div class="gal">${p.img.map(s=>`<figure><img src="${s[0]}" alt="${esc(s[1])}" data-z="${s[0]}"><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div>`:''}
+ ${p.img?`<h4>gallery</h4><div class="gal">${p.img.map(s=>`<figure><img src="${s[0]}" alt="${esc(s[1])}" data-z="${s[0]}" loading="lazy"><figcaption>${esc(s[1])}</figcaption></figure>`).join('')}</div>`:''}
  <h4>links</h4><div class="links">${p.links.map((l,k)=>`<a class="${k?'':'p'}" href="${l[1]}"${/^https?:/.test(l[1])?' target="_blank" rel="noopener"':''}><i class="${l[2]}"></i>${esc(l[0])}</a>`).join('')}</div>
  <div class="dnav"><button data-nv="-1"><small>← previous</small>${esc(pv.t)}</button><button data-nv="1"><small>next →</small>${esc(nx.t)}</button></div>`;
- dr.scrollTop=0;dr.querySelectorAll('[data-z]').forEach(im=>im.onclick=()=>zoomImg(im.dataset.z,im.alt,p.t));dr.querySelector('#dx').onclick=closeP;dr.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>swapP(+b.dataset.nv))};
+ ssWatch(dl);dr.scrollTop=0;dr.querySelectorAll('[data-z]').forEach(im=>im.onclick=()=>zoomImg(im.dataset.z,im.alt,p.t));dr.querySelector('#dx').onclick=closeP;dr.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>swapP(+b.dataset.nv))};
 const openP=i=>{fillP(i);lock(true);dt.classList.add('open');setTimeout(()=>dr.querySelector('#dx').focus({preventScroll:true}),400)};
 const closeP=()=>{dt.classList.remove('open');lock(false);if(cur>=0&&!pinned)return;};
 const swapP=k=>{const n=(cur+k+N)%N;dl.style.opacity=0;dr.style.opacity=0;setTimeout(()=>{fillP(n);dl.style.opacity='';dr.style.opacity=''},250)};
